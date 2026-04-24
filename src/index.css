@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-blue: #1d4ed8; /* blue-700 */
+  --color-brand-dark-blue: #1e3a8a; /* blue-900 */
+  --color-brand-light-blue: #eff6ff; /* blue-50 */
+  --color-brand-yellow: #fde047; /* yellow-300 */
+  --color-brand-accent-yellow: #eab308; /* yellow-500 */
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-slate-50 text-slate-800 selection:bg-brand-blue/10;
+  }
+}
+
+.nav-link {
+  @apply relative py-2 px-1 text-sm font-bold transition-all hover:text-brand-accent-yellow;
+}
+
+.nav-link-active {
+  @apply text-brand-blue border-b-2 border-brand-yellow pb-1;
+}
+
+.vibrant-card {
+  @apply bg-white rounded-2xl p-6 border-2 border-slate-100 hover:border-brand-blue/40 transition-all shadow-sm flex flex-col;
+}
+
+.vibrant-button {
+  @apply bg-brand-blue text-white py-2 px-6 rounded-full text-xs font-black uppercase tracking-widest self-start hover:bg-brand-yellow hover:text-brand-dark-blue transition-all duration-300;
+}
